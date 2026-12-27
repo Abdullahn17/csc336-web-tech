@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "price": 2999,
+    "image": "Image 1",
+    "description": "Comfortable over-ear wireless headphones with clear sound, a long-lasting battery, and a built-in microphone for calls. Great for music, study, and travel."
+  },
+  {
+    "id": 2,
+    "name": "Smart Watch",
+    "price": 4999,
+    "image": "Image 2",
+    "description": "Track your steps and see notifications on your wrist."
+  },
+  {
+    "id": 3,
+    "name": "Backpack",
+    "price": 1999,
+    "image": "Image 3",
+    "description": "Roomy backpack with space for a laptop and books."
+  },
+  {
+    "id": 4,
+    "name": "Running Shoes",
+    "price": 3499,
+    "image": "Image 4",
+    "description": "Lightweight shoes with a cushioned sole for daily runs."
+  },
+  {
+    "id": 5,
+    "name": "Sunglasses",
+    "price": 1499,
+    "image": "Image 5",
+    "description": "Stylish sunglasses with UV protection."
+  },
+  {
+    "id": 6,
+    "name": "Water Bottle",
+    "price": 899,
+    "image": "Image 6",
+    "description": "Leak-proof bottle for college, gym, and travel."
+  },
+  {
+    "id": 7,
+    "name": "Desk Lamp",
+    "price": 1299,
+    "image": "Image 7",
+    "description": "Compact lamp with soft light for late-night study."
+  },
+  {
+    "id": 8,
+    "name": "Bluetooth Speaker",
+    "price": 2499,
+    "image": "Image 8",
+    "description": "Portable speaker with clear sound and deep bass."
+  }
+]
