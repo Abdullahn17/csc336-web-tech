@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3 - Quantity Stepper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main>
+    <h1>Quantity Stepper</h1>
+    <div class="stepper">
+      <button type="button" id="minus">-</button>
+      <span id="qty">1</span>
+      <button type="button" id="plus">+</button>
+    </div>
+  </main>
+
+  <script>
+    let quantity = 1;
+
+    const qtyText = document.getElementById('qty');
+    const minusBtn = document.getElementById('minus');
+    const plusBtn = document.getElementById('plus');
+
+    plusBtn.addEventListener('click', function () {
+      quantity = quantity + 1;
+      qtyText.textContent = quantity;
+    });
+
+    minusBtn.addEventListener('click', function () {
+      if (quantity > 1) {
+        quantity = quantity - 1;
+        qtyText.textContent = quantity;
+      }
+    });
+  </script>
+
+</body>
+</html>

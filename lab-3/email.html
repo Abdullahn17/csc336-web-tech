@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3 - Email Validation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main>
+    <h1>Email Validation</h1>
+    <label for="email">Email</label>
+    <input type="text" id="email" placeholder="name@example.com">
+    <p id="msg"></p>
+  </main>
+
+  <script>
+    const emailInput = document.getElementById('email');
+    const msg = document.getElementById('msg');
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    emailInput.addEventListener('input', function () {
+      const value = emailInput.value.trim();
+
+      emailInput.className = '';
+      msg.className = '';
+
+      if (value === '') {
+        msg.textContent = '';
+        return;
+      }
+
+      if (pattern.test(value)) {
+        msg.textContent = '\u2713 Valid email';
+        msg.className = 'ok';
+        emailInput.className = 'ok';
+      } else {
+        msg.textContent = '\u2717 Invalid email address';
+        msg.className = 'bad';
+        emailInput.className = 'bad';
+      }
+    });
+  </script>
+
+</body>
+</html>

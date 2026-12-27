@@ -1,0 +1,78 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+
+main {
+  max-width: 420px;
+  margin: 40px auto;
+  background-color: white;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+#qty {
+  min-width: 40px;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 2px solid #999;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input.ok {
+  border-color: green;
+}
+
+input.bad {
+  border-color: red;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+#message {
+  color: red;
+  font-weight: bold;
+}
+
+#msg.ok {
+  color: green;
+}
+
+#msg.bad {
+  color: red;
+}

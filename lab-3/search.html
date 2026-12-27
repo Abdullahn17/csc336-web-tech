@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 3 - Live Search</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main>
+    <h1>Live Product Search</h1>
+    <input type="text" id="search" placeholder="Search products...">
+    <ul id="list"></ul>
+    <p id="message"></p>
+  </main>
+
+  <script>
+    const products = [
+      'Wireless Headphones',
+      'Smart Watch',
+      'Backpack',
+      'Running Shoes',
+      'Sunglasses',
+      'Water Bottle',
+      'Desk Lamp',
+      'Bluetooth Speaker',
+      'Laptop Stand',
+      'Phone Case'
+    ];
+
+    const searchBox = document.getElementById('search');
+    const list = document.getElementById('list');
+    const message = document.getElementById('message');
+
+    function showProducts(text) {
+      list.innerHTML = '';
+
+      const matches = products.filter(function (name) {
+        return name.toLowerCase().includes(text.toLowerCase());
+      });
+
+      matches.forEach(function (name) {
+        const li = document.createElement('li');
+        li.textContent = name;
+        list.appendChild(li);
+      });
+
+      if (matches.length === 0) {
+        message.textContent = 'No products found';
+      } else {
+        message.textContent = '';
+      }
+    }
+
+    searchBox.addEventListener('input', function () {
+      showProducts(searchBox.value.trim());
+    });
+
+    showProducts('');
+  </script>
+
+</body>
+</html>
