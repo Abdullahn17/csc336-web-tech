@@ -6,6 +6,7 @@ const session = require('express-session');
 const flash = require('connect-flash');
 const locals = require('./middleware/locals');
 const cartRoutes = require('./routes/cart');
+const requestLogger = require('./middleware/requestLogger');
 const shopRoutes = require('./routes/shop');
 
 const app = express();
@@ -14,6 +15,7 @@ const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+app.use(requestLogger);
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false }));
 app.use(session({
