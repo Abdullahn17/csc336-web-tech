@@ -1,6 +1,7 @@
 require('dotenv').config({ quiet: true });
 const path = require('path');
 const express = require('express');
+const mongoose = require('mongoose');
 const shopRoutes = require('./routes/shop');
 
 const app = express();
@@ -13,4 +14,17 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', shopRoutes);
 
-app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+if (!process.env.MONGO_URI) {
+  console.error('MONGO_URI is missing. Copy .env.example to .env');
+  process.exit(1);
+}
+
+mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 5000 })
+  .then(() => {
+    console.log('Connected to MongoDB');
+    app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+  })
+  .catch(error => {
+    console.error('Could not connect to MongoDB:', error.message);
+    process.exit(1);
+  });
