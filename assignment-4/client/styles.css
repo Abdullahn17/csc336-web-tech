@@ -71,3 +71,9 @@ body {
 .checkout {
   max-width: 560px;
 }
+
+/* Product photos: same size for all, without stretching */
+img.product-img {
+  width: 100%;
+  object-fit: cover;
+}

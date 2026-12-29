@@ -7,7 +7,7 @@ function renderGrid(products) {
   grid.innerHTML = products.map(({ id, name, price, image }) => `
     <div class="col">
       <article class="card h-100">
-        <div class="product-img">${image}</div>
+        <img src="${image}" alt="${name}" class="product-img">
         <div class="card-body">
           <h2 class="card-title h5"><a href="product.html?id=${id}">${name}</a></h2>
           <p class="price">${formatPrice(price)}</p>
@@ -20,7 +20,7 @@ function renderGrid(products) {
 function renderDetail(product) {
   document.title = `${product.name} - ShopEasy`;
   detail.innerHTML = `
-    <div class="col-md-6"><div class="product-img detail-img">${product.image}</div></div>
+    <div class="col-md-6"><img src="${product.image}" alt="${product.name}" class="product-img detail-img"></div>
     <div class="col-md-6">
       <h1>${product.name}</h1>
       <p class="price fs-3">${formatPrice(product.price)}</p>

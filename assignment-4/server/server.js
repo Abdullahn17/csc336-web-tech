@@ -98,8 +98,9 @@ app.use((error, req, res, next) => {
 async function start() {
   await client.connect();
   await users.createIndex({ email: 1 }, { unique: true });
-  if ((await products.countDocuments()) === 0) {
-    await products.insertMany(require('./seed-products.json'));
+  // Add new products and update existing ones from the seed file
+  for (const product of require('./seed-products.json')) {
+    await products.updateOne({ id: product.id }, { $set: product }, { upsert: true });
   }
   app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
 }
