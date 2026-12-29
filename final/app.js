@@ -14,6 +14,17 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', shopRoutes);
 
+// Unknown URL
+app.use((req, res) => {
+  res.status(404).render('404', { title: 'Page not found', message: 'Page not found' });
+});
+
+// Error handler: four parameters, registered last
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('500', { title: 'Something went wrong' });
+});
+
 if (!process.env.MONGO_URI) {
   console.error('MONGO_URI is missing. Copy .env.example to .env');
   process.exit(1);
