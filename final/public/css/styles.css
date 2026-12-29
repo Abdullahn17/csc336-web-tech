@@ -78,3 +78,8 @@ img.product-img {
   height: 70px;
   font-size: 0.7rem;
 }
+
+img.cart-thumb {
+  width: 70px;
+  height: 70px;
+}
