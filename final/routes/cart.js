@@ -50,6 +50,13 @@ router.get('/', async (req, res) => {
     .filter(item => item.product)
     .map(item => ({ ...item, lineTotal: item.product.price * item.qty }));
 
+  // Drop products that were deleted from the database
+  if (items.length < cart.length) {
+    req.session.cart = items.map(item => ({ productId: item.product.id, qty: item.qty }));
+    res.locals.cartCount = items.reduce((sum, item) => sum + item.qty, 0);
+    res.locals.flash.error.push('A product in your cart is no longer available and was removed');
+  }
+
   const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
   const shipping = items.length === 0 || subtotal >= T ? 0 : SHIPPING;
   res.render('cart', {
@@ -60,6 +67,43 @@ router.get('/', async (req, res) => {
     total: subtotal + shipping,
     remaining: T - subtotal
   });
+});
+
+router.post('/update/:id', async (req, res) => {
+  const cart = req.session.cart || [];
+  const item = cart.find(entry => entry.productId === req.params.id);
+  const qty = Number(req.body?.qty);
+
+  if (item && Number.isInteger(qty)) {
+    if (qty <= 0) {
+      req.session.cart = cart.filter(entry => entry !== item);
+      req.flash('success', 'Item removed');
+    } else {
+      const product = await findProduct(req.params.id);
+      const limit = product ? Math.min(Q, product.stock) : 0;
+      if (qty > limit) {
+        req.flash('error', product ? `You can have at most ${limit} of ${product.name} in your cart` : 'Product not found');
+      } else {
+        item.qty = qty;
+        req.flash('success', 'Cart updated');
+      }
+    }
+  } else {
+    req.flash('error', 'Could not update that item');
+  }
+  res.redirect('/cart');
+});
+
+router.post('/remove/:id', (req, res) => {
+  req.session.cart = (req.session.cart || []).filter(item => item.productId !== req.params.id);
+  req.flash('success', 'Item removed');
+  res.redirect('/cart');
+});
+
+router.post('/clear', (req, res) => {
+  req.session.cart = [];
+  req.flash('success', 'Cart cleared');
+  res.redirect('/cart');
 });
 
 module.exports = router;
