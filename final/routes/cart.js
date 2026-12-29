@@ -41,4 +41,25 @@ router.post('/add/:id', async (req, res) => {
   res.redirect(back(req));
 });
 
+router.get('/', async (req, res) => {
+  const cart = req.session.cart || [];
+  // One query for all products in the cart
+  const products = await Product.find({ _id: { $in: cart.map(item => item.productId) } });
+  const items = cart
+    .map(item => ({ qty: item.qty, product: products.find(p => p.id === item.productId) }))
+    .filter(item => item.product)
+    .map(item => ({ ...item, lineTotal: item.product.price * item.qty }));
+
+  const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+  const shipping = items.length === 0 || subtotal >= T ? 0 : SHIPPING;
+  res.render('cart', {
+    title: 'Your Cart',
+    items,
+    subtotal,
+    shipping,
+    total: subtotal + shipping,
+    remaining: T - subtotal
+  });
+});
+
 module.exports = router;
