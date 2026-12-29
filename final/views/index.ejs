@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+  <main class="container py-4">
+    <h1 class="mb-4" id="products">Featured Products</h1>
+    <% if (products.length === 0) { %>
+      <p>No products available</p>
+    <% } else { %>
+    <section class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      <% products.forEach(product => { %>
+      <div class="col">
+        <article class="card h-100">
+          <% if (product.image) { %><img src="<%= product.image %>" alt="<%= product.name %>" class="product-img">
+          <% } else { %><div class="product-img"><%= product.name %></div><% } %>
+          <div class="card-body">
+            <h2 class="card-title h5"><a href="/products/<%= product.id %>"><%= product.name %></a></h2>
+            <p class="price">Rs. <%= product.price.toFixed(2) %></p>
+            <a href="#" class="btn btn-accent">Add to Cart</a>
+          </div>
+        </article>
+      </div>
+      <% }) %>
+    </section>
+    <% } %>
+  </main>
+<%- include('partials/footer') %>

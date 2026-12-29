@@ -68,3 +68,13 @@ body {
 .site-footer a:hover {
   color: #f57224;
 }
+img.product-img {
+  width: 100%;
+  object-fit: contain;
+  background-color: white;
+}
+.cart-thumb {
+  width: 70px;
+  height: 70px;
+  font-size: 0.7rem;
+}
